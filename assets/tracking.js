@@ -111,7 +111,7 @@
   function banner() {
     var el = document.createElement('div');
     el.className = 'ma-consent'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Cookie consent');
-    el.innerHTML = '<p>We use cookies from Meta, Google and Microsoft Clarity to measure our ads and see how the pages are used. Nothing loads unless you accept. <a href="privacy.html">Privacy</a></p>' +
+    el.innerHTML = '<p>We use cookies from Meta, Google and Microsoft Clarity to measure our ads and see how the pages are used. Nothing loads unless you accept. <a href="/privacy.html">Privacy</a></p>' +
       '<button type="button" class="no">Decline</button><button type="button" class="yes">Accept</button>';
     document.body.appendChild(el);
     el.querySelector('.yes').onclick = function () { grant(); el.remove(); };
