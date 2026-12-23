@@ -13,7 +13,8 @@
  *   PageView / page_view        every page, on consent
  *   ViewContent / view_item     offer page, and when the shop section scrolls into view
  *   InitiateCheckout / begin_checkout   click on any Buy button (the fake-door intent signal)
- *   Lead / generate_lead        email left on the waitlist or the signal form
+ *   RawLead (custom) / generate_lead   email left on the waitlist or the signal form.
+ *                               Not the standard Lead: ads must optimize for buyers (InitiateCheckout/Purchase), not raw emails.
  *   SubmitStory (custom) / submit_story   community submission confirmed
  *   ScrollDepth (custom) / scroll_depth   25, 50, 75, 90 percent
  */
@@ -77,7 +78,7 @@
     if (window.fbq && isReal(CFG.META_PIXEL_ID)) {
       if (name === 'view_item') fbq('track', 'ViewContent', { content_name: d.name, content_type: 'product', value: val, currency: cur });
       else if (name === 'begin_checkout') fbq('track', 'InitiateCheckout', { content_name: d.name, value: val, currency: cur });
-      else if (name === 'generate_lead') fbq('track', 'Lead', { content_name: d.name, value: val, currency: cur });
+      else if (name === 'generate_lead') fbq('trackCustom', 'RawLead', { content_name: d.name, value: val, currency: cur }); // raw email, not a qualified lead: never the standard Lead
       else if (name === 'submit_story') fbq('trackCustom', 'SubmitStory', { kind: d.kind });
       else if (name === 'scroll_depth') fbq('trackCustom', 'ScrollDepth', { percent: d.percent });
     }
